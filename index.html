@@ -1302,11 +1302,11 @@
       kingEloEl.textContent = leaderGroup[0].elo;
       kingStreakEl.textContent = `${Math.max(...leaderGroup.map(p => p.streak))} 🔥`;
 
-      // Standard Competition Ranking (1, 1, 3, 4...)
+      // Dense Ranking (1, 1, 2, 3, 4...) so 2nd and 3rd place always appear
       let currentRank = 1;
       sorted.forEach((player, index) => {
         if (index > 0 && player.elo < sorted[index - 1].elo) {
-          currentRank = index + 1;
+          currentRank += 1;
         }
 
         const isTied =
